@@ -144,12 +144,12 @@ docs/
 
 | Метод | Endpoint | Призначення |
 |---|---|---|
-| GET | /api/products | Отримання каталогу |
-| POST | /api/products | Створення товару |
-| GET | /api/products/{product} | Отримання товару |
-| PUT / PATCH | /api/products/{product} | Оновлення товару |
-| DELETE | /api/products/{product} | Видалення товару |
-| GET | /api/user | Дані авторизованого користувача |
+| GET | /api/v1/products | Отримання каталогу |
+| POST | /api/v1/products | Створення товару |
+| GET | /api/v1/products/{product} | Отримання товару |
+| PUT / PATCH | /api/v1/products/{product} | Оновлення товару |
+| DELETE | /api/v1/products/{product} | Видалення товару |
+| GET | /api/v1/user | Дані авторизованого користувача |
 
 Операції створення, оновлення та видалення товарів доступні лише адміністратору.
 

@@ -1,15 +1,17 @@
 <?php
 
 use App\Http\Controllers\Api\ProductController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::pattern('product', '[0-9]+');
 
-Route::middleware('auth:sanctum')->name('api.')->group(function () {
-    Route::get('/user', function (Request $request) {
-        return $request->user();
-    })->name('user');
+Route::prefix('v1')
+    ->middleware('auth:sanctum')
+    ->name('api.')
+    ->group(function () {
+        Route::get('/user', [UserController::class, 'show'])
+            ->name('user');
 
-    Route::apiResource('products', ProductController::class);
-});
+        Route::apiResource('products', ProductController::class);
+    });
