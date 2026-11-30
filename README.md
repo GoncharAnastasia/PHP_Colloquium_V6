@@ -1,59 +1,243 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NovaShop — Laravel Web & REST API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite)
+![Tests](https://img.shields.io/badge/Tests-22%20passed-brightgreen)
+![Architecture](https://img.shields.io/badge/Architecture-Service%20Layer-blue)
 
-## About Laravel
+## Інформація про роботу
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Тема:** Архітектурний аудит та оптимізація PHP/Laravel-застосунку.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Вид роботи:** Колоквіум.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Варіант:** №6.
 
-## Learning Laravel
+**Виконала:** Гончар Анастасія Романівна.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+**Спеціальність:** Комп'ютерні науки.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Рік:** 2026.
 
-## Laravel Sponsors
+## Опис проєкту
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+NovaShop — навчальний вебзастосунок інтернет-магазину, реалізований на базі Laravel 12 із використанням багаторівневої архітектури.
 
-### Premium Partners
+Основною метою проєкту є демонстрація принципу єдиної відповідальності (SRP), розмежування архітектурних компонентів, забезпечення безпеки та повторного використання бізнес-логіки у Web та REST API.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Функціональні можливості
 
-## Contributing
+- Перегляд каталогу товарів.
+- Перегляд детальної інформації про товар.
+- Автентифікація користувачів.
+- Розмежування ролей адміністратора та покупця.
+- Створення, редагування та видалення товарів.
+- Керування активністю товарів.
+- Валідація вхідних даних.
+- REST API для роботи з товарами.
+- Авторизація API через Laravel Sanctum.
+- Серверний рендеринг сторінок через Blade.
+- Автоматизоване тестування.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Технології
 
-## Code of Conduct
+| Технологія | Призначення |
+|---|---|
+| PHP 8.4 | Серверна мова програмування |
+| Laravel 12 | Backend-фреймворк |
+| SQLite | Реляційна база даних |
+| Eloquent ORM | Робота з моделями та базою даних |
+| Blade | Серверний рендеринг HTML |
+| HTML5 / CSS3 | Інтерфейс користувача |
+| Laravel Sanctum | Автентифікація API |
+| PHPUnit | Автоматизоване тестування |
+| Composer | Керування залежностями |
+| Git / GitHub | Контроль версій |
+| Laravel to UML | Генерація UML-діаграми |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Архітектура застосунку
 
-## Security Vulnerabilities
+```mermaid
+flowchart TD
+    W[Web / Blade] --> WC[Web Controller]
+    A[REST API] --> AC[API Controller]
+    WC --> FR[FormRequest]
+    AC --> FR
+    FR --> P[ProductPolicy]
+    FR --> DTO[ProductData DTO]
+    DTO --> S[ProductService]
+    S --> M[Eloquent Models]
+    M --> DB[(SQLite)]
+    S --> WC
+    S --> AC
+    AC --> R[ProductResource]
+    R --> J[JSON Response]
+    WC --> B[Blade / Redirect]
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Web та API використовують спільний ProductService, що забезпечує повторне використання бізнес-логіки та узгодженість операцій із базою даних.
 
-## License
+## Моделі предметної області
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Модель | Призначення |
+|---|---|
+| User | Користувачі та ролі |
+| Category | Категорії товарів |
+| Product | Товари каталогу |
+| Order | Замовлення |
+| OrderItem | Позиції замовлень |
+| Review | Відгуки користувачів |
+
+Моделі Order, OrderItem та Review формують основу для подальшого розширення функціональності магазину.
+
+## Структура проєкту
+
+```text
+app/
+├── DTO/
+│   └── ProductData.php
+├── Services/
+│   └── ProductService.php
+├── Models/
+│   ├── User.php
+│   ├── Category.php
+│   ├── Product.php
+│   ├── Order.php
+│   ├── OrderItem.php
+│   └── Review.php
+├── Policies/
+│   └── ProductPolicy.php
+└── Http/
+    ├── Controllers/
+    │   ├── Web/
+    │   └── Api/
+    ├── Requests/
+    └── Resources/
+
+database/
+├── migrations/
+└── seeders/
+
+resources/views/
+├── layouts/
+├── auth/
+└── products/
+
+routes/
+├── web.php
+└── api.php
+
+tests/Feature/
+├── ProductWebApiTest.php
+├── ProductAuthorizationTest.php
+└── ProductSecurityTest.php
+
+docs/
+├── Architecture_Audit.md
+└── NovaShop_UML.pdf
+```
+
+## REST API
+
+Усі наведені API-маршрути захищено middleware auth:sanctum.
+
+| Метод | Endpoint | Призначення |
+|---|---|---|
+| GET | /api/products | Отримання каталогу |
+| POST | /api/products | Створення товару |
+| GET | /api/products/{product} | Отримання товару |
+| PUT / PATCH | /api/products/{product} | Оновлення товару |
+| DELETE | /api/products/{product} | Видалення товару |
+| GET | /api/user | Дані авторизованого користувача |
+
+Операції створення, оновлення та видалення товарів доступні лише адміністратору.
+
+## Безпека
+
+У проєкті реалізовано:
+
+- FormRequest Validation.
+- Policy-based Authorization.
+- Mass Assignment Protection через $fillable.
+- Приведення типів через casts().
+- CSRF Protection.
+- XSS Protection через екранування Blade.
+- HTTP Method Spoofing.
+- Laravel Sanctum Authentication.
+- Обмеження частоти спроб входу.
+- Хешування паролів.
+- Транзакції бази даних.
+
+## Встановлення та запуск
+
+Необхідне програмне забезпечення:
+
+- PHP 8.2 або новіший.
+- Composer.
+- SQLite та відповідне PHP-розширення.
+- Git.
+
+Після клонування репозиторію виконати:
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+php artisan serve
+```
+
+Для локального запуску в конфігурації .env необхідно використовувати DB_CONNECTION=sqlite.
+
+Відкрити у браузері:
+
+http://127.0.0.1:8000
+
+## Автоматизоване тестування
+
+Для запуску тестів:
+
+```bash
+DB_CONNECTION=sqlite DB_DATABASE=:memory: DB_URL= php artisan test
+```
+
+### Результати контрольного тестування
+
+| Показник | Результат |
+|---|---|
+| Успішні тести | 22 |
+| Невдалі тести | 0 |
+| Assertions | 82 |
+| Тривалість контрольного запуску | 0,34 с |
+
+Тестування підтвердило ідентичність бізнес-даних після виконання операцій store та update через Web і REST API, а також коректність перевірених механізмів авторизації, валідації та безпеки.
+
+## Аудит та оптимізація маршрутів
+
+```bash
+php artisan route:list --except-vendor -v
+php artisan route:cache
+php artisan about --only=cache
+php artisan route:clear
+```
+
+Перевірено створення та очищення кешу маршрутів, а також працездатність застосунку після кешування.
+
+## UML-діаграма та документація
+
+- [UML-діаграма класів](docs/NovaShop_UML.pdf)
+- [Архітектурний аудит та порівняння коду](docs/Architecture_Audit.md)
+
+UML-діаграму автоматично згенеровано за допомогою пакета andyabih/laravel-to-uml.
+
+## Висновок
+
+У результаті виконання колоквіуму розроблено Laravel-застосунок із розділенням відповідальностей між контролерами, сервісами, DTO, FormRequest, Policy, моделями та API Resources.
+
+Реалізована архітектура забезпечує повторне використання бізнес-логіки, спрощує підтримку коду та створює основу для подальшого масштабування системи.
+
+---
+
+**NovaShop | PHP & Laravel | Колоквіум | Варіант №6 | 2026**
